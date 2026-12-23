@@ -19,25 +19,28 @@ SELECT * FROM Customers WHERE Name LIKE '%a%';
 -- 7) اعلى عملاء بمجموع مشتريتهم 
 SELECT TOP 3 Customers.Id, Customers.Name, SUM(Orders.Total) AS TotalSpent
 FROM Customers c
-JOIN Orders  o ON o.CustomerId = c.Id
-GROUP BY Customers.Id, Customers.Name
+JOIN Orders  o ON o.c.Id = c.Id
+GROUP BY c.Id, c.Name
 ORDER BY TotalSpent DESC;
 
+
 --8)عملاء من غير اي طلب 
+
 SELECT Customers.Id, Customers.Name
-FROM Customers
-LEFT JOIN Orders O ON O.CustomerId = Customers.Id
-WHERE O.OrderId is null;
+FROM Customers c
+LEFT JOIN Orders O ON O.c.Id = c.Id
+WHERE O.Id is null;
+
 
 --9) متوسط قيمة الطلب لكل عميل 
 SELECT Customers.Id, Customers.Name, AVG(Orders.Total) AS AVGOrderValue
 FROM Customers c
-join Orders o ON o.CustomerId = c.Id
-group by Customers.Id, Customers.Name
+join Orders o ON o.c.Id = c.Id
+group by c.Id, c.Name
 order by AVGOrderValue DESC;
 
 --10) عدد الطلبات في كل شهر 
-select year(OrderDate) as OrderYear, month(OrderDate) as OrderMonth, sum(Total) as TotalSales
+select year(OrderDate) as OrderYear, month(OrderDate) as OrderMonth, sum(Total) as TotalSales,count(Id) as NumberOfOrders
 from Orders
 group by year(OrderDate), month(OrderDate)
 order by OrderYear, OrderMonth;
