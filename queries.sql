@@ -17,7 +17,7 @@ SELECT AVG(Total) AS AverageOrderTotal FROM Orders;
 SELECT * FROM Customers WHERE Name LIKE '%a%';
 
 -- 7) اعلى عملاء بمجموع مشتريتهم 
-SELECT TOP 3 Customers.Id, Customers.Name, SUM(Orders.Total) AS TotalSpent
+SELECT TOP 3 c.Id, c.Name, SUM(Orders.Total) AS TotalSpent
 FROM Customers c
 JOIN Orders  o ON o.CustomerId = c.Id
 GROUP BY c.Id, c.Name
@@ -26,14 +26,14 @@ ORDER BY TotalSpent DESC;
 
 --8)عملاء من غير اي طلب 
 
-SELECT Customers.Id, Customers.Name
+SELECT c.Id, c.Name
 FROM Customers c
 LEFT JOIN Orders O ON O.CustomerId = c.Id
 WHERE O.Id is null;
 
 
 --9) متوسط قيمة الطلب لكل عميل 
-SELECT Customers.Id, Customers.Name, AVG(Orders.Total) AS AVGOrderValue
+SELECT c.Id, c.Name, AVG(Orders.Total) AS AVGOrderValue
 FROM Customers c
 join Orders o ON o.CustomerId = c.Id
 group by c.Id, c.Name
